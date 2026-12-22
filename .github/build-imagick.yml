@@ -1,0 +1,22 @@
+name: Build Imagick for PHP 8.6
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    strategy:
+      matrix:
+        ts: [nts, ts]
+    steps:
+      - name: Build Imagick Extension
+        uses: php/php-windows-builder/extension@v1
+        with:
+          extension-url: https://github.com
+          extension-ref: master
+          php-version: '8.6'
+          arch: x64
+          ts: ${{ matrix.ts }}
+          libs: ImageMagick
+          args: --with-imagick
